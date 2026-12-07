@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f6e6a">
+  <meta name="description" content="从舒服的音往下找到最低、往上找到最高。稳住大约半秒才算。">
+  <title>音域测试 · 不再五音不全</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">不再五音不全</a>
+    <nav aria-label="页面">
+      <a href="guide.html">入门</a>
+      <a href="discriminate.html">高低辨别</a>
+      <a href="sing.html">跟唱</a>
+      <a href="range.html" aria-current="page">音域</a>
+      <a href="history.html">记录</a>
+    </nav>
+  </header>
+  <main>
+    <h1>音域测试</h1>
+    <p class="lede">从你觉得轻松的音出发，慢慢找到现在能稳住的最低音和最高音。一个音要在大约半秒里保持同一高度才算数。觉得紧就停，不必顶到不舒服。</p>
+    <noscript>
+      <p class="banner">这个页面需要 JavaScript。脚本就在这个网站里，不会再去加载别的地址。</p>
+    </noscript>
+    <section class="panel">
+      <ol id="steps" class="steps">
+        <li>舒服的音</li>
+        <li>最低</li>
+        <li>最高</li>
+        <li>结果</li>
+      </ol>
+      <h2 id="step-title">先找一个不费力的音</h2>
+      <p id="step-body">用「啊」哼一个你觉得轻松的音，停在同一个高度大约半秒。</p>
+      <div id="feedback" class="banner" aria-live="polite">
+        <strong>准备好了</strong>
+        <span>点「开始」之后才会使用麦克风。</span>
+      </div>
+      <p id="now" class="reading">当前：—</p>
+      <p id="volume" class="muted">音量：还没开始</p>
+      <p id="extremes" class="muted">舒服的音：还没有 · 目前最低：还没有 · 目前最高：还没有</p>
+      <canvas id="range-canvas" class="pitch" width="640" height="260" aria-hidden="true"></canvas>
+      <p id="range-caption" class="caption">横线标出 C3、C4、C5，方便看自己往哪边走。检测范围大约是 E2 到 C6，再往外的音可能认不出来。</p>
+      <div id="range-actions" class="actions">
+        <button id="mic" class="btn" type="button">开始</button>
+        <button id="next" class="btn" type="button" disabled>这一步可以了</button>
+        <button id="retry" class="btn secondary" type="button">重试这一步</button>
+      </div>
+      <div id="result" hidden></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>麦克风音频只在这台设备上分析，不会上传。测完的音域会留在本机，给跟唱页当默认音区。</p>
+    <p><a href="guide.html">入门说明</a> · <a href="tips.html">练声时的自查要点</a></p>
+  </footer>
+  <script type="module" src="js/range-page.js"></script>
+</body>
+</html>
