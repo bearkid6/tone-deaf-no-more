@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f6e6a">
+  <meta name="description" content="听一个目标音，用麦克风跟唱。页面显示音名和音分偏差。声音只在本机处理。">
+  <title>跟唱对音 · 不再五音不全</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">不再五音不全</a>
+    <nav aria-label="页面">
+      <a href="guide.html">入门</a>
+      <a href="discriminate.html">高低辨别</a>
+      <a href="sing.html" aria-current="page">跟唱</a>
+      <a href="range.html">音域</a>
+      <a href="history.html">记录</a>
+    </nav>
+  </header>
+  <main>
+    <h1>跟唱对音</h1>
+    <p class="lede">先听目标音，再点「开始跟唱」，用「啊」哼住它。建议戴耳机。不戴耳机时，等目标音停了再唱，不然麦克风会听到喇叭。</p>
+    <noscript>
+      <p class="banner">这个页面需要 JavaScript。脚本就在这个网站里，不会再去加载别的地址。</p>
+    </noscript>
+    <section class="panel">
+      <p id="range-note" class="muted">还没做音域测试，先在 G3 到 G4 里选。</p>
+      <div class="target-row">
+        <button id="down" class="btn secondary" type="button">低一点</button>
+        <p id="target-note" class="target-note">C4</p>
+        <button id="up" class="btn secondary" type="button">高一点</button>
+      </div>
+      <div class="actions">
+        <button id="listen" class="btn secondary" type="button">听目标音</button>
+        <button id="start" class="btn" type="button">开始跟唱</button>
+      </div>
+      <div id="feedback" class="banner" aria-live="polite">
+        <strong>先听目标音</strong>
+        <span>听完再点「开始跟唱」。点一下之后，浏览器才会出声、才会问麦克风。</span>
+      </div>
+      <p id="reading" class="reading">偏差会显示在这里。</p>
+      <p id="volume" class="muted">音量：还没开始</p>
+      <canvas id="pitch-canvas" class="pitch" width="640" height="260" aria-hidden="true"></canvas>
+      <p class="caption">中间的实线是目标音，绿色带子大约是上下 20 音分。曲线在带子里面就是准了，在上面是唱高了，在下面是唱低了。图里大约显示上下 4 个半音，超出的部分会贴在边上，音分仍以文字为准。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>麦克风音频只在这台设备上分析，不会上传。</p>
+    <p><a href="guide.html">入门说明</a> · <a href="tips.html">练声时的自查要点</a></p>
+  </footer>
+  <script type="module" src="js/sing.js"></script>
+</body>
+</html>

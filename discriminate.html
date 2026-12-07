@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f6e6a">
+  <meta name="description" content="听两个合成音，选出更高的那个。答对缩小音程，答错放大音程。">
+  <title>高低辨别 · 不再五音不全</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">不再五音不全</a>
+    <nav aria-label="页面">
+      <a href="guide.html">入门</a>
+      <a href="discriminate.html" aria-current="page">高低辨别</a>
+      <a href="sing.html">跟唱</a>
+      <a href="range.html">音域</a>
+      <a href="history.html">记录</a>
+    </nav>
+  </header>
+  <main>
+    <h1>高低辨别</h1>
+    <p class="lede">连续听两个音，选出更高的那个。一开始隔得比较远。答对了会靠近，答错了会再拉开。每次打开这一页，都从大约 12 个半音重新开始。</p>
+    <noscript>
+      <p class="banner">这个页面需要 JavaScript。脚本就在这个网站里，不会再去加载别的地址。</p>
+    </noscript>
+    <section class="panel">
+      <div class="stats">
+        <p id="difficulty">当前音程：12 个半音（很大，很容易分辨）</p>
+        <p id="accuracy">这一轮还没有作答</p>
+      </div>
+      <div id="feedback" class="banner" aria-live="polite">
+        <strong>准备好了</strong>
+        <span>点「播放两个音」。如果没声音，看看设备是不是静音，然后再点一次。</span>
+      </div>
+      <div class="actions">
+        <button id="play" class="btn" type="button">播放两个音</button>
+        <button id="again" class="btn secondary" type="button" disabled>再听一次</button>
+      </div>
+      <div class="choice-row">
+        <button id="choose-first" class="btn" type="button" disabled>第一个更高</button>
+        <button id="choose-second" class="btn" type="button" disabled>第二个更高</button>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>麦克风和练习记录只留在这台设备上，不会上传。这一页只用扬声器，不用麦克风。</p>
+    <p><a href="guide.html">入门说明</a> · <a href="tips.html">练声时的自查要点</a></p>
+  </footer>
+  <script type="module" src="js/discriminate.js"></script>
+</body>
+</html>

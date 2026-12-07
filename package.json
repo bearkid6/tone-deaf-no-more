@@ -1,0 +1,8 @@
+{
+  "name": "tone-deaf-no-more",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

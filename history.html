@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f6e6a">
+  <meta name="description" content="查看本机保存的连续练习天数、每天的练习次数和正确率。">
+  <title>练习记录 · 不再五音不全</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">不再五音不全</a>
+    <nav aria-label="页面">
+      <a href="guide.html">入门</a>
+      <a href="discriminate.html">高低辨别</a>
+      <a href="sing.html">跟唱</a>
+      <a href="range.html">音域</a>
+      <a href="history.html" aria-current="page">记录</a>
+    </nav>
+  </header>
+  <main>
+    <h1>练习记录</h1>
+    <p class="lede">这些数字只存在这台设备的浏览器里。换浏览器、换设备，或者清掉网站数据，记录就会没有。</p>
+    <noscript>
+      <p class="banner">这个页面需要 JavaScript。脚本就在这个网站里，不会再去加载别的地址。</p>
+    </noscript>
+    <section class="panel">
+      <p class="streak"><strong id="streak-num">0</strong>天</p>
+      <p id="streak-text">还没有连续练习。</p>
+      <p id="total" class="muted">还没有练习次数。</p>
+      <p id="range-summary">还没有音域结果。</p>
+    </section>
+    <h2>最近 14 天的正确率</h2>
+    <p class="legend"><span class="swatch disc"></span>高低辨别：答对的题数 ÷ 作答次数。<span class="swatch sing"></span>跟唱：检测到音高的采样里，偏差在 20 音分以内的比例。</p>
+    <canvas id="chart" class="chart" width="640" height="240" hidden aria-hidden="true"></canvas>
+    <p id="chart-empty" hidden>这 14 天还没有正确率。去做几题高低辨别，或跟唱一段，这里会出现折线。</p>
+    <h2>按天</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>练习次数</th>
+            <th>高低辨别</th>
+            <th>跟唱对准</th>
+          </tr>
+        </thead>
+        <tbody id="log"></tbody>
+      </table>
+    </div>
+    <p id="log-empty" hidden>还没有按天记下的练习。</p>
+    <p class="caption">练习次数：高低辨别每一题算 1 次，跟唱每唱出一段音算 1 次，音域测试每完成一次算 1 次。</p>
+    <div class="actions">
+      <button id="clear" class="btn danger" type="button">清空本机记录</button>
+    </div>
+    <p class="caption">清空会删掉练习记录和音域结果。没有服务器上的副本，清空后不能恢复。</p>
+  </main>
+  <footer class="site-footer">
+    <p>麦克风和练习记录只留在这台设备上，不会上传。</p>
+    <p><a href="guide.html">入门说明</a> · <a href="tips.html">练声时的自查要点</a></p>
+  </footer>
+  <script type="module" src="js/history.js"></script>
+</body>
+</html>
